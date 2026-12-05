@@ -1,4 +1,6 @@
 package tn.esprit.autoloc.autolocapi.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -39,6 +41,7 @@ public class Vehicule {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idAgence")
+    @JsonIgnoreProperties({"vehicules", "employes", "hibernateLazyInitializer", "handler"})
     private Agence agence;
 
     @ManyToMany(fetch = FetchType.LAZY)
@@ -50,8 +53,10 @@ public class Vehicule {
     private List<Equipement> equipements;
 
     @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
     private List<Reservation> reservations;
 
     @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
     private List<Maintenance> maintenances;
 }

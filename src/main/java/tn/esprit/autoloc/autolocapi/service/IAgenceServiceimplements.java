@@ -59,4 +59,12 @@ private final AgenceRepository agenceRepository;
         System.out.println("Nombre total d'agences : " + agences.size());
         System.out.println("Date et heure de la vérification : " + LocalDateTime.now());
     }
+    @Override
+    public List<Agence> retournerAgencesParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+    @Override
+    public List<Agence> retournerAgencesNomFinissant(String fin) {
+        return agenceRepository.findByNomEndingWith(fin);
+    }
 }

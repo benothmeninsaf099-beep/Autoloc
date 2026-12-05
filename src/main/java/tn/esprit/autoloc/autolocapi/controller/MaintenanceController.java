@@ -2,10 +2,12 @@ package tn.esprit.autoloc.autolocapi.controller;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.domain.Maintenance;
 import tn.esprit.autoloc.autolocapi.service.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 @Tag(name = "Gestion de maintenance", description = "Crud")
 @RestController
@@ -38,5 +40,10 @@ public class MaintenanceController {
     @DeleteMapping("/deleteMaintenance/{id}")
     public void supprimerMaintenance(@PathVariable Long id) {
         maintenanceService.supprimerMaintenance(id);
+    }
+    @GetMapping("/finEntre/{d1}/{d2}")
+    public List<Maintenance> finEntre(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate d1,
+                                      @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate d2) {
+        return maintenanceService.retournerMaintenancesFinEntre(d1, d2);
     }
 }

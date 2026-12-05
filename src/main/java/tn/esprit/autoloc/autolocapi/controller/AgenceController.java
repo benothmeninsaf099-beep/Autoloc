@@ -45,4 +45,11 @@ public class AgenceController {
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
     }
+    @GetMapping("/afficherParVille/{ville}")
+    public List<Agence> afficherParVille(@PathVariable String ville) {
+        return agenceService.retournerAgencesParVille(ville); }
+
+    @GetMapping("/nomFinitPar/{fin}")
+    public List<Agence> nomFinitPar(@PathVariable String fin) {
+        return agenceService.retournerAgencesNomFinissant(fin); }
 }
