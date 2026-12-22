@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 @AllArgsConstructor
-public class IAgenceServiceimplements implements IAgenceService {
+public class  IAgenceServiceimplements implements IAgenceService {
 private final AgenceRepository agenceRepository;
     private final VehiculeRepository vehiculeRepository;
     @Override
@@ -45,7 +45,7 @@ private final AgenceRepository agenceRepository;
     @Transactional
     public Agence ajouterAgenceEtAffecterVehicules(Agence agence) {
         agenceRepository.save(agence);
-        agence.getVehicules().forEach(vehicule -> {
+        agence.getVehicules().forEach(vehicule -> { //pour chaque véhicule de la liste de l'agence, fais ce qui suit
                     vehicule.setAgence(agence);
                     vehiculeRepository.save(vehicule);
                 }

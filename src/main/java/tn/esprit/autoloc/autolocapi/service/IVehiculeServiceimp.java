@@ -66,6 +66,22 @@ public class IVehiculeServiceimp implements IVehiculeService {
         vehicule.getEquipements().remove(equipement);
         return vehiculeRepository.save(vehicule);
     }
+    @Scheduled(initialDelay = 5000, fixedRate = 60000)
+    public void actualiserEtatVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        System.out.println(" ===== Actualisation des véhicules ===== ");
+        System.out.println("Nombre total de véhicules : " + vehicules.size());
+        System.out.println("Date et heure de l'actualisation : "+LocalDateTime.now());}
+
+    @Scheduled(cron = "0 30 16 * * WED")
+    public void genererRapportVehicules(){
+    List<Vehicule> vehicules = vehiculeRepository.findAll();
+    int total = vehicules.size();
+            System.out.println( "========== RAPPORT HEBDOMADAIRE DES VEHICULES ========== ");
+            System.out.println("Nombre total de véhicules : " + total);
+          System.out.println("Date et heure de génération : "+ LocalDateTime.now());}
+
+
 
     @Override
     public List<Vehicule> retournerVehiculeParMarque(String marque) {
@@ -127,4 +143,5 @@ public class IVehiculeServiceimp implements IVehiculeService {
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeRepository.countVehiculesByAgence();
     }
+
 }

@@ -50,7 +50,7 @@ public class IEmployeServiceimp implements IEmployeService {
     }
 
     @Override
-    @Transactional
+    @Transactional //est une annotation Spring qui indique : « exécute toute cette méthode dans une seule transaction »
     public Employe affecterEmploye(Long idEmploye, Long idAgence) {
         Employe employe = employeRepository.findById(idEmploye).get();
         Agence agence = agenceRepository.findById(idAgence).get();
